@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="App dos associados do Abutre's MC, Raça em Extinção: SOS na estrada, parceiros com desconto, vagas, jurídico e carteirinha.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abutre's MC">
+<title>Abutre's MC · Raça em Extinção</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=15">
+</head>
+<body>
+<div class="ambiente" aria-hidden="true"></div>
+<a class="sr" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gradCromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d8d8d8"/><stop offset=".55" stop-color="#8a8a8a"/><stop offset="1" stop-color="#e9e9e9"/></linearGradient></defs>
+</svg>
+
+<div class="app">
+
+<!-- ================= ENTRADA ================= -->
+<!-- ================= ABERTURA ================= -->
+<div id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <div class="intro-logo"><img src="logo-t.png" alt=""><span class="intro-brilho"></span></div>
+  <div class="intro-tit"><div class="tit cromado">Abutre's MC</div><div class="faixa-box"><span>Raça em Extinção</span></div></div>
+  <div class="intro-painel"><div class="intro-vel"><b>000</b><span>km/h</span></div><div class="intro-rpm"><i></i></div></div>
+  <button class="intro-pular" type="button">Pular</button>
+</div>
+
+<!-- ================= LOGIN (primeira tela) ================= -->
+<section id="login" class="tela-auth">
+  <div class="login-hero">
+    <div class="brasao-hero"><img src="logo-t.png" alt="Brasão Abutre's M.C., Raça em Extinção, Brasil"></div>
+    <div class="topo-ent">
+      <div class="tit cromado marca">Abutre's MC</div>
+      <div class="faixa-box"><span>Raça em Extinção</span></div>
+    </div>
+  </div>
+  <div class="login-corpo">
+    <div class="perfil" role="tablist" aria-label="Tipo de acesso">
+      <button type="button" role="tab" class="on" data-perfil="socio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>Sócio</b><small>Associado do clube</small></button>
+      <button type="button" role="tab" data-perfil="admin" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 3v6c0 5.5-3.5 9.5-8 11-4.5-1.5-8-5.5-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><b>Diretoria</b><small>Painel de gestão</small></button>
+    </div>
+    <p id="lgSub" class="lg-sub hidden">Acesso restrito a presidente, vice, secretário e tesoureiro de sede.</p>
+    <form class="form" id="loginForm" autocomplete="on">
+      <div class="campo"><label class="rot" for="lgUser" id="lgUserLbl">CPF ou e-mail</label><input class="input" id="lgUser" placeholder="000.000.000-00" autocomplete="username" required></div>
+      <div class="campo"><label class="rot" for="lgPass">Senha</label><input class="input" id="lgPass" type="password" placeholder="Sua senha" autocomplete="current-password" required></div>
+      <div id="lgErr" class="erro hidden" role="alert"></div>
+      <button class="btn btn-cromo" type="submit" id="lgBtn">Entrar</button>
+      <div class="dois-links"><button class="link-sutil" type="button" id="esqueciBtn">Esqueci a senha</button><button class="link-sutil" type="button" id="lgDemo">Ver demonstração</button></div>
+      <div class="ou rot so-socio">Ainda não tem acesso?</div>
+      <button class="btn btn-linha so-socio" type="button" data-auth="cadastro">Quero me cadastrar</button>
+    </form>
+    <button class="btn btn-linha btn-instalar" type="button" data-instalar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg>Instalar o app no celular</button>
+    <div class="lema rot"><span>Estrada</span><i>·</i><span>Irmandade</span><i>·</i><span>Respeito</span><i>·</i><span>Liberdade</span></div>
+  </div>
+</section>
+
+<!-- ================= CADASTRO ================= -->
+<section id="cadastro" class="tela-auth hidden">
+  <div class="auth-cab"><button class="voltar" data-auth="login" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button><img src="logo-t.png" alt=""></div>
+  <div id="cadForm">
+    <div class="auth-tit"><div class="faixa-box"><span class="small">Cadastro de associado</span></div><h1 class="tit cromado" style="margin-top:14px">Seu lugar no bonde</h1><p>Preencha seus dados. O secretário da sua sede confere e libera o acesso.</p></div>
+    <form class="form" id="signupForm" novalidate>
+      <div class="etapa" style="border-top:none;padding-top:0;margin-top:0">
+        <h2>Você <b>01</b></h2>
+        <label class="foto-up" for="cdFoto"><span class="moldura" id="cdFotoPrev"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></span><span><b>Foto da carteirinha</b><br><span class="small prata">Rosto de frente, sem capacete e sem óculos escuros.</span></span></label>
+        <input type="file" id="cdFoto" accept="image/*" class="hidden">
+        <div class="campo"><label class="rot" for="cdNome">Nome completo</label><input class="input" id="cdNome" name="nome" autocomplete="name" required></div>
+        <div class="campo"><label class="rot" for="cdApelido">Nome de estrada</label><input class="input" id="cdApelido" name="apelido" placeholder="Como os irmãos te chamam" required></div>
+        <div class="dois">
+          <div class="campo"><label class="rot" for="cdCpf">CPF</label><input class="input" id="cdCpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></div>
+          <div class="campo"><label class="rot" for="cdNasc">Nascimento</label><input class="input" id="cdNasc" name="nasc" type="date" required></div>
+        </div>
+        <div class="campo"><label class="rot" for="cdCel">Celular com WhatsApp</label><input class="input" id="cdCel" name="cel" inputmode="tel" placeholder="(16) 90000-0000" autocomplete="tel" required></div>
+        <div class="campo"><label class="rot" for="cdEmail">E-mail</label><input class="input" id="cdEmail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="etapa">
+        <h2>Clube <b>02</b></h2>
+        <div class="campo"><label class="rot" for="cdSede">Sede</label><select class="input" id="cdSede" name="sede" required></select></div>
+        <div class="dois">
+          <div class="campo"><label class="rot" for="cdGrad">Graduação</label><select class="input" id="cdGrad" name="graduacao" required></select></div>
+          <div class="campo"><label class="rot" for="cdAno">Entrou em</label><input class="input" id="cdAno" name="ano" inputmode="numeric" maxlength="4" placeholder="2017" required></div>
+        </div>
+        <div class="campo"><label class="rot" for="cdMoto">Sua moto</label><input class="input" id="cdMoto" name="moto" placeholder="Ex: Harley Fat Boy 2019"></div>
+      </div>
+      <div class="etapa">
+        <h2>Acesso <b>03</b></h2>
+        <div class="campo"><label class="rot" for="cdSenha">Senha</label><input class="input" id="cdSenha" name="senha" type="password" autocomplete="new-password" placeholder="No mínimo 8 caracteres" required></div>
+        <div class="campo"><label class="rot" for="cdSenha2">Repita a senha</label><input class="input" id="cdSenha2" type="password" autocomplete="new-password" required></div>
+        <label class="check"><input type="checkbox" id="cdGps" checked><span>Aceito que o app use minha localização no SOS e para me mostrar a irmãos que precisam de ajuda por perto.</span></label>
+        <label class="check"><input type="checkbox" id="cdLgpd" required><span>Li e aceito que o clube guarde meus dados e minha ficha médica para uso só entre associados e em emergência.</span></label>
+      </div>
+      <div id="cdErr" class="erro hidden" role="alert"></div>
+      <button class="btn btn-cromo" type="submit">Enviar cadastro</button>
+      <button class="link-sutil" type="button" data-auth="login">Já tenho acesso</button>
+    </form>
+  </div>
+  <div id="cadOk" class="ok-cadastro hidden">
+    <img src="logo-t.png" alt="">
+    <h2 class="tit cromado">Cadastro enviado</h2>
+    <p id="cadOkTxt">O secretário da sua sede vai conferir seus dados. Quando liberar, você recebe um aviso no WhatsApp.</p>
+    <button class="btn btn-linha" data-auth="login">Voltar ao início</button>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<!-- ================= PAINEL DA DIRETORIA ================= -->
+<section id="admin" class="hidden" aria-label="Painel da diretoria">
+  <header class="adm-cab">
+    <img src="logo-t.png" alt="">
+    <div><span class="rot prata">Painel da diretoria</span><b id="admSede">Sede Ribeirão Preto</b><small class="cinza" id="admQuem"></small></div>
+    <button class="btn btn-linha btn-sm" id="admSair">Sair</button>
+  </header>
+  <div class="adm-corpo">
+    <div class="adm-stats" id="admStats"></div>
+    <div class="chips adm-abas" id="admAbas" role="tablist">
+      <button class="chip on" data-aba="cadastros">Cadastros</button>
+      <button class="chip" data-aba="empresas">Aliados</button>
+      <button class="chip" data-aba="sos">Alertas SOS</button>
+      <button class="chip" data-aba="socios">Sócios</button>
+    </div>
+    <div id="admLista"></div>
+  </div>
+</section>
+
+<div id="shell" class="hidden">
+<header class="barra">
+  <span class="esq rot"><i class="ponto-rede" id="barGps" title="Online"></i><span id="barSede"></span></span>
+  <img src="logo-t.png" alt="Abutre's MC">
+  <span class="dir barra-acoes">
+    <button class="ico-btn" type="button" data-instalar aria-label="Instalar o app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg></button>
+    <button class="ico-btn sair" type="button" id="sairBar" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair</span></button>
+  </span>
+</header>
+<main id="main" tabindex="-1">
+
+<!-- INÍCIO -->
+<section class="view active" id="v-home" aria-label="Início">
+  <div class="ola entra">
+    <img class="avatar" id="hAvatar" alt="">
+    <div>
+      <div class="rot prata" id="hSede"></div>
+      <h1 class="tit cromado" id="hGreet">Salve, irmão</h1>
+      <span class="tag ativo">Mensalidade em dia</span>
+    </div>
+  </div>
+
+  <div class="sos entra" style="--i:1">
+    <div class="cab"><span class="rot">SOS Estrada</span><span class="rot cinza">Segure 3s</span></div>
+    <h2 class="tit cromado">Caiu? Bateu? Segura aqui.</h2>
+    <p>Sua localização vai para a diretoria no WhatsApp e você vê os irmãos mais perto.</p>
+    <button class="giro" id="sosBtn" aria-label="Segure por 3 segundos para acionar o SOS">
+      <svg viewBox="0 0 300 205" aria-hidden="true">
+        <g id="giroMarcas"></g>
+        <path class="trilho" d="M30 150 A120 120 0 0 1 270 150"/>
+        <path class="prog" id="giroProg" d="M30 150 A120 120 0 0 1 270 150" pathLength="100" stroke-dasharray="0 100"/>
+        <g class="agulha" id="giroAgulha"><line x1="150" y1="150" x2="150" y2="44"/></g>
+        <circle class="halo" cx="150" cy="150" r="48"/>
+        <circle class="cubo" cx="150" cy="150" r="48"/>
+        <text class="rotulo" x="150" y="160" text-anchor="middle">SOS</text>
+        <text class="sub" id="sosLbl" x="150" y="180" text-anchor="middle">SEGURE</text>
+      </svg>
+    </button>
+    <div class="dica rot"><span>Segure até o fim do giro</span><b id="sosTimer">3.0s</b></div>
+  </div>
+
+  <div class="atalhos entra" style="--i:2">
+    <a href="tel:192"><span class="n">192</span><span class="l">SAMU</span></a>
+    <a href="tel:191"><span class="n">191</span><span class="l">PRF</span></a>
+    <button data-go="juridico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M7 21h10M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg><span class="l">Jurídico 24h</span></button>
+  </div>
+
+  <div class="secao entra" style="--i:3"><h2>Recados da diretoria</h2></div>
+  <div class="pilha" id="newsList"></div>
+</section>
+
+<!-- PARCEIROS -->
+<section class="view" id="v-empresas" aria-label="Parceiros">
+  <div class="topo entra"><div class="faixa-box"><span>Aliados</span></div><h1 class="tit cromado">Desconto de irmão</h1><p>Negócios de irmãos e aliados do clube. Mostre a carteirinha e peça o seu.</p></div>
+  <div class="busca entra" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="bizSearch" placeholder="Oficina, pneu, churrasco..." aria-label="Buscar parceiro"></div>
+  <div class="chips entra" style="--i:2" id="bizCats"></div>
+  <div class="filtro entra" style="--i:3"><select class="input" id="bizCity" aria-label="Cidade"></select><span class="conta rot" id="bizCount"></span></div>
+  <div class="pilha" id="bizList"></div>
+  <button class="fab" data-modal="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Minha empresa</button>
+</section>
+
+<!-- VAGAS -->
+<section class="view" id="v-vagas" aria-label="Vagas">
+  <div class="topo entra"><div class="faixa-box"><span>Trabalho</span></div><h1 class="tit cromado">Vagas na irmandade</h1><p>Quem é da casa contrata quem é da casa.</p></div>
+  <div class="busca entra" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="jobSearch" placeholder="Cargo, empresa ou cidade" aria-label="Buscar vaga"></div>
+  <div class="chips entra" style="--i:2" id="jobTypes"></div>
+  <div class="pilha" id="jobList"></div>
+  <button class="fab" data-modal="job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Publicar vaga</button>
+</section>
+
+<!-- JURÍDICO -->
+<section class="view" id="v-juridico" aria-label="Jurídico">
+  <div class="topo entra"><div class="faixa-box"><span>Departamento jurídico</span></div><h1 class="tit cromado">Advogado do clube</h1><p>Multa, blitz, acidente ou briga com seguradora. Manda pra gente.</p></div>
+
+  <div class="plantao entra" style="--i:1">
+    <div class="rot">Plantão 24 horas</div>
+    <div class="fone tit cromado" id="jurNum"></div>
+    <div class="quando">
+      <div><b>I</b><span>Acidente com vítima</span></div>
+      <div><b>II</b><span>Moto retida ou apreendida em blitz</span></div>
+      <div><b>III</b><span>Abordagem ou condução à delegacia</span></div>
+    </div>
+    <div class="dois">
+      <a class="btn btn-cromo btn-sm" id="jurCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Ligar</a>
+      <a class="btn btn-linha btn-sm" id="jurWa" target="_blank" rel="noopener"><span class="ico-wa"></span>WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="secao"><h2>Abrir chamado</h2></div>
+  <form class="papel pilha" id="caseForm">
+    <div class="timbre"><img src="logo-t.png" alt=""><div><div class="tit">Abutre's MC</div><small>Departamento jurídico · Pedido de apoio</small></div></div>
+    <div class="campo"><label class="rot">Assunto</label><div class="chips" style="margin:0;padding:0;flex-wrap:wrap" id="caseAreas"></div></div>
+    <div class="campo"><label class="rot" for="caseText">O que aconteceu</label><textarea class="input" id="caseText" placeholder="Quando, onde, quem estava junto e que papel você recebeu." required></textarea></div>
+    <div class="campo">
+      <label class="rot">Fotos e documentos</label>
+      <label class="upload" for="caseFiles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+        <b>Grampear arquivos</b><span class="small">Multa, B.O., CNH, CRLV, fotos do local. Até 5.</span>
+      </label>
+      <input type="file" id="caseFiles" accept="image/*,application/pdf" multiple class="hidden">
+      <div class="thumbs" id="caseThumbs"></div>
+    </div>
+    <button class="btn btn-branco" type="submit">Protocolar pedido</button>
+  </form>
+
+  <div class="secao"><h2>Meus processos</h2><span class="conta rot" id="caseCount"></span></div>
+  <div class="pilha" id="caseList"></div>
+</section>
+
+<!-- CARTEIRINHA -->
+<section class="view" id="v-carteirinha" aria-label="Carteirinha">
+  <div class="topo entra"><div class="faixa-box"><span>Identificação</span></div><h1 class="tit cromado">Carteirinha</h1><p>Funciona sem internet. Mostre na portaria e nos aliados.</p></div>
+
+  <div class="patch entra" style="--i:1">
+    <div class="costura">
+      <svg class="rocker" viewBox="0 -6 300 78" aria-hidden="true">
+        <path class="borda" d="M14 62 Q150 -10 286 62"/>
+        <path class="miolo" d="M14 62 Q150 -10 286 62"/>
+        <path class="fundo" id="rkTop" d="M14 62 Q150 -10 286 62"/>
+        <text font-size="24" text-anchor="middle" dy="9"><textPath href="#rkTop" startOffset="50%">ABUTRE'S</textPath></text>
+      </svg>
+      <div class="meio">
+        <img class="foto" id="cPhoto" alt="Foto do integrante">
+        <div style="min-width:0">
+          <div class="apelido tit cromado" id="cNick"></div>
+          <div class="nome" id="cName"></div>
+          <div style="margin-top:8px"><span class="tag ativo">Ativo</span></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><small>Graduação</small><b id="cRank"></b></div>
+        <div><small>Desde</small><b id="cAdm"></b></div>
+        <div><small>Sede</small><b id="cSede"></b></div>
+        <div><small>Matrícula</small><b id="cId"></b></div>
+      </div>
+      <svg class="rocker" viewBox="0 -6 300 78" aria-hidden="true" style="margin-top:8px">
+        <path class="borda" d="M14 8 Q150 80 286 8"/>
+        <path class="miolo" d="M14 8 Q150 80 286 8"/>
+        <path class="fundo" id="rkBot" d="M14 8 Q150 80 286 8"/>
+        <text font-size="22" text-anchor="middle" dy="8"><textPath href="#rkBot" startOffset="50%" id="cRocker">RIBEIRÃO PRETO</textPath></text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- plaqueta de aço: o que o socorrista vê primeiro -->
+  <div class="plaqueta entra" style="--i:2" aria-label="Plaqueta de identificação médica">
+    <div class="linha1">
+      <div class="sangue gravado" id="mBlood"></div>
+      <div class="lado gravado"><div>Tipo</div><div>sanguíneo</div><div id="mDonor"></div></div>
+    </div>
+    <div class="nomepl gravado"><span id="plNome"></span><span id="plAlergia"></span></div>
+  </div>
+
+  <div class="ficha entra" style="--i:3">
+    <div class="cab"><img src="logo-t.png" alt=""><div class="tit">Ficha médica</div><small>Para o<br>socorrista</small></div>
+    <dl>
+      <div class="lin"><dt>Alérgico a</dt><dd class="alerta" id="mAllergy"></dd></div>
+      <div class="lin"><dt>Uso contínuo</dt><dd id="mMeds"></dd></div>
+      <div class="lin"><dt>Observações</dt><dd id="mNotes" style="font-weight:400"></dd></div>
+    </dl>
+    <div class="ligar-emerg">
+      <div><span>Em emergência, ligar para</span><b id="mEName"></b><span id="mEPhone"></span></div>
+      <a id="mECall" aria-label="Ligar para o contato de emergência"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    </div>
+    <div class="atual" id="mUpdated"></div>
+  </div>
+  <div class="pilha" style="margin-top:14px">
+    <button class="btn btn-linha" data-modal="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>Editar ficha médica</button>
+    <button class="btn btn-linha" id="logoutBtn" style="color:var(--prata)">Sair</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav" id="nav" aria-label="Menu">
+  <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>Início</button>
+  <button data-tab="empresas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Aliados</button>
+  <button data-tab="vagas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Vagas</button>
+  <button data-tab="juridico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M7 21h10M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>Jurídico</button>
+  <button data-tab="carteirinha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h5M14 14h3"/></svg>Carteirinha</button>
+</nav>
+</div>
+
+<div class="overlay" id="overlay"><div class="folha" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="js/intro.js?v=15"></script>
+<script src="js/logos.js?v=15"></script>
+<script src="js/dados.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
+<script src="js/admin.js?v=15"></script>
+</body>
+</html>
